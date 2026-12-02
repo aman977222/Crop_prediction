@@ -3,6 +3,7 @@
 ## Structure
 ```
 crop-prediction/
+├── index.html
 ├── backend/
 │   ├── train_model.py      # 1) model train + pickle save
 │   ├── app.py              # 2) Flask API (frontend bhi serve karta hai)
@@ -10,7 +11,6 @@ crop-prediction/
 │   ├── data/               # crop_data.csv (auto-create hota hai)
 │   └── model/              # crop_model.pkl
 └── frontend/
-    ├── index.html
     ├── css/style.css
     └── js/script.js
 ```

@@ -10,14 +10,15 @@ Run:  python app.py   ->  http://127.0.0.1:5000
 import os
 import pickle
 import pandas as pd
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.dirname(BASE_DIR)
 MODEL_PATH = os.path.join(BASE_DIR, "model", "crop_model.pkl")
-FRONTEND_DIR = os.path.join(BASE_DIR, "..", "frontend")
+FRONTEND_DIR = os.path.join(ROOT_DIR, "frontend")
 
-app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
+app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="/frontend")
 CORS(app)
 
 if not os.path.exists(MODEL_PATH):
@@ -31,7 +32,7 @@ NUM_FIELDS = list(art["ranges"].keys())
 
 @app.route("/")
 def home():
-    return app.send_static_file("index.html")
+    return send_from_directory(ROOT_DIR, "index.html")
 
 
 @app.route("/api/options")
