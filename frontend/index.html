@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khet Yield Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>How much will your field give this season?</h1>
+    <p>Enter your crop, weather and soil details. A linear regression model trained on crop records estimates the yield per hectare.</p>
+  </header>
+
+  <main class="layout">
+    <form id="predictForm" class="panel form" novalidate>
+      <fieldset>
+        <legend>Crop and land</legend>
+        <div class="row">
+          <label>Crop
+            <select id="crop" name="crop" required></select>
+          </label>
+          <label>Soil type
+            <select id="soil" name="soil" required></select>
+          </label>
+        </div>
+        <label>Field area (hectares)
+          <input type="number" id="area" name="area" min="0.1" step="0.1" value="1" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Season weather</legend>
+        <div id="weatherSliders" class="sliders"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Soil nutrients</legend>
+        <div id="soilSliders" class="sliders"></div>
+      </fieldset>
+
+      <button type="submit" id="submitBtn">Predict yield</button>
+      <p id="formError" class="error" role="alert" hidden></p>
+    </form>
+
+    <aside class="panel result" id="result" aria-live="polite">
+      <div id="resultEmpty" class="empty">
+        <div class="rows" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <p>Your predicted yield will appear here once you fill in the form and press Predict yield.</p>
+      </div>
+
+      <div id="resultBody" hidden>
+        <p class="crop-name" id="rCrop"></p>
+        <p class="big"><span id="rYield">0</span><small> tonnes per hectare</small></p>
+
+        <div class="meter">
+          <div class="track"><div class="avg" id="avgMark"></div><div class="fill" id="fillBar"></div></div>
+          <p id="rCompare"></p>
+        </div>
+
+        <dl class="stats">
+          <div><dt>Field area</dt><dd id="rArea"></dd></div>
+          <div><dt>Total expected production</dt><dd id="rTotal"></dd></div>
+        </dl>
+        <p class="model-note" id="modelNote"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
