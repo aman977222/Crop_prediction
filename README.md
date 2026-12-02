@@ -12,6 +12,7 @@ crop-prediction/
 │   └── model/              # crop_model.pkl
 └── frontend/
     ├── css/style.css
+    ├── js/model_data.js    # GitHub Pages / static mode ke liye exported model weights
     └── js/script.js
 ```
 
